@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper shelf · Sequence models</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true">
+          <path d="M1 3h4v20H1zm6 4h6v16H7zm7-3 5-1 6 19-5 1z"/>
+        </svg>
+        Paper shelf
+      </div>
+      <h1>Sequence models</h1>
+      <p>Research on how language models learn, remember and handle long inputs.</p>
+    </header>
+    <div id="tools"></div>
+    <div class="toolbar">
+      <p role="status"><span id="count"></span> <span id="unit"></span></p>
+      <div class="views" role="group" aria-label="Library view">
+        <button id="grid" type="button" aria-pressed="true">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg>
+          Grid
+        </button>
+        <button id="list" type="button" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 2h14v2H1zm0 5h14v2H1zm0 5h14v2H1z"/></svg>
+          List
+        </button>
+      </div>
+    </div>
+    <p id="empty" hidden>No papers found. Try a shorter title or a surname.</p>
+    <div id="shelf" data-view="grid"></div>
+    <template id="entry">
+      <article class="paper">
+        <svg class="cover" viewBox="0 0 340 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="info">
+          <div class="meta"><span></span><time></time></div>
+          <h2><a></a></h2>
+          <p class="byline"></p>
+        </div>
+      </article>
+    </template>
+  </main>
+  <script>
+    const papers = [
+      {title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+       byline: "Albert Gu and Tri Dao", id: "2312.00752", subject: "State spaces", pattern: "wave"},
+      {title: "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+       byline: "Tri Dao", id: "2307.08691", subject: "GPU computing", pattern: "fan"},
+      {title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+       byline: "Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra and Christopher Ré",
+       id: "2205.14135", subject: "Memory access", pattern: "tiles"},
+      {title: "LoRA: Low-Rank Adaptation of Large Language Models",
+       byline: "Edward J. Hu et al.", id: "2106.09685", subject: "Fine-tuning", pattern: "fold"},
+      {title: "Language Models are Few-Shot Learners",
+       byline: "Tom B. Brown et al.", id: "2005.14165", subject: "In-context learning", pattern: "orbit"},
+      {title: "Attention Is All You Need",
+       byline: "Ashish Vaswani et al.", id: "1706.03762", subject: "Transformers", pattern: "braid"}
+    ];
+
+    // Each cover is a family of related curves, drawn entirely offline.
+    const curves = {
+      wave: t => `M-5 ${90*t} C130 180 150 ${-170+260*t} 345 ${24+95*t}`,
+      fan: t => `M${-80+t*250} 118 Q${280-t*220} 18 ${230+t*220} -8`,
+      tiles: t => `M${-110+t*400} 120 l100 -92 h60 l50 -45`,
+      fold: t => `M-5 ${t*120} L${220-t*100} ${130-t*150} L345 ${115-t*110}`,
+      orbit: t => `M${170-t*165} 55 a${t*165} 52 12 1 0 ${t*330} 0 a${t*165} 52 12 1 0 -${t*330} 0`,
+      braid: t => `M-5 ${t*112} C110 ${160-t*210} 230 ${t*210-50} 345 ${112-t*112}`
+    };
+
+    function paperElement(row) {
+      const card = document.querySelector("#entry").content.firstElementChild.cloneNode(true);
+      const title = card.querySelector("a");
+      title.textContent = row.title;
+      title.href = "https://arxiv.org/abs/" + row.id;
+      card.querySelector("time").textContent = "20" + row.id.slice(0, 2);
+      card.querySelector(".meta span").textContent = row.subject;
+      card.querySelector(".byline").textContent = row.byline;
+      const cover = card.querySelector(".cover");
+      cover.classList.add(row.pattern);
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", Array.from({length: 32}, (_, i) => curves[row.pattern]((i+1)/32)).join(" "));
+      cover.append(path);
+      return card;
+    }
+
+    const shelf = document.querySelector("#shelf");
+    function render(rows) {
+      shelf.replaceChildren(...rows.map(paperElement));
+      document.querySelector("#count").textContent = rows.length;
+      document.querySelector("#unit").textContent = rows.length === 1 ? "paper" : "papers";
+      document.querySelector("#empty").hidden = rows.length !== 0;
+    }
+
+    const views = document.querySelectorAll(".views button");
+    for (const view of views) {
+      view.addEventListener("click", () => {
+        shelf.dataset.view = view.id;
+        for (const choice of views) choice.setAttribute("aria-pressed", String(choice === view));
+      });
+    }
+    render(papers);
+  </script>
+  <script src="features.js"></script>
+</body>
+</html>
