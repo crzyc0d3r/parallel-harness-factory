@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 812" width="960" height="812" role="img" aria-labelledby="title desc" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title id="title">Search and dark mode pass independent reviews before a serial merge queue checks the combined page.</title>
+  <desc id="desc">Validate feature tickets and test criteria. Separate harnesses build in isolated worktrees and review each other’s changes. Permit one retry, queue approved revisions in request order, reconcile features.js and run the combined browser checks before merging locally.</desc>
+  <rect x="1" y="1" width="958" height="810" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <rect x="252" y="25" width="456" height="58" rx="29" fill="#dae8fa" stroke="none" stroke-width="1.6"/>
+  <text x="503" y="62" font-size="24" font-weight="700" text-anchor="middle" fill="#10213a">Add search and dark mode</text>
+  <path d="M291.0 68v-9q0 -7 -10 -7v-7" stroke="#227b80" stroke-width="3" fill="none"/>
+  <circle cx="281" cy="43" r="4" fill="#227b80" stroke="none" stroke-width="2.5"/>
+  <path d="M291.0 68v-9q0 -7 10 -7v-7" stroke="#227b80" stroke-width="3" fill="none"/>
+  <circle cx="301" cy="43" r="4" fill="#227b80" stroke="none" stroke-width="2.5"/>
+  <circle cx="291" cy="65" r="4" fill="#10213a" stroke="none" stroke-width="2.5"/>
+  <text x="480" y="120" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Validate tickets and test criteria before starting either worktree.</text>
+  <path d="M436 137 V156 Q436 168 422 168 H259 Q245 168 245 180 V189" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#57e0cb" transform="translate(245 199)"/>
+  <path d="M524 137 V156 Q524 168 538 168 H701 Q715 168 715 180 V189" stroke="#8eb5ff" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#8eb5ff" transform="translate(715 199)"/>
+  <text x="245" y="235" font-size="29" font-weight="700" text-anchor="middle" fill="#57e0cb">Search · worktree B</text>
+  <text x="715" y="235" font-size="29" font-weight="700" text-anchor="middle" fill="#8eb5ff">Theme · worktree A</text>
+  <rect x="125" y="262" width="240" height="65" rx="15" fill="#103633" stroke="#57e0cb" stroke-width="1.6"/>
+  <circle cx="158" cy="290" r="11" fill="none" stroke="#57e0cb" stroke-width="3"/>
+  <path d="M166 299l10 10" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <text x="205" y="301" font-size="23" font-weight="600" text-anchor="start" fill="#f1f5fc">dao</text>
+  <path d="M251 280V307" stroke="#57e0cb" stroke-width="2" fill="none"/>
+  <rect x="650" y="262" width="130" height="65" rx="33" fill="#192e4e" stroke="#8eb5ff" stroke-width="1.6"/>
+  <circle cx="747" cy="294" r="23" fill="#dae8fa" stroke="none" stroke-width="2.5"/>
+  <circle cx="687" cy="294" r="15" fill="#8eb5ff" stroke="none" stroke-width="2.5"/>
+  <circle cx="695" cy="288" r="13" fill="#192e4e" stroke="none" stroke-width="2.5"/>
+  <rect x="64" y="360" width="362" height="82" rx="15" fill="#103633" stroke="#317e75" stroke-width="1.6"/>
+  <text x="245" y="393" font-size="24" font-weight="700" text-anchor="middle" fill="#f1f5fc">Harness A reviews</text>
+  <text x="245" y="421" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Chromium checks search.</text>
+  <rect x="534" y="360" width="362" height="82" rx="15" fill="#192e4e" stroke="#456ca6" stroke-width="1.6"/>
+  <text x="715" y="393" font-size="24" font-weight="700" text-anchor="middle" fill="#f1f5fc">Harness B reviews</text>
+  <text x="715" y="421" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Chromium checks the theme.</text>
+  <path d="M64 401H42 Q28 401 28 387V308 Q28 294 42 294H111" stroke="#ffad79" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+  <polygon points="0,0 -12,-7 -12,7" fill="#ffad79" transform="translate(121 294)"/>
+  <path d="M896 401H918 Q932 401 932 387V308 Q932 294 918 294H795" stroke="#ffad79" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+  <polygon points="0,0 12,-7 12,7" fill="#ffad79" transform="translate(785 294)"/>
+  <text x="480" y="302" font-size="20" font-weight="600" text-anchor="middle" fill="#ffad79">One retry</text>
+  <text x="480" y="327" font-size="20" font-weight="600" text-anchor="middle" fill="#ffad79">per ticket</text>
+  <path d="M245 442 V462 Q245 476 260 476 H395 Q410 476 410 490 V501" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#57e0cb" transform="translate(410 511)"/>
+  <path d="M715 442 V462 Q715 476 700 476 H565 Q550 476 550 490 V501" stroke="#8eb5ff" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#8eb5ff" transform="translate(550 511)"/>
+  <text x="161" y="488" font-size="19" font-weight="600" text-anchor="middle" fill="#57e0cb">Approved</text>
+  <text x="798" y="488" font-size="19" font-weight="600" text-anchor="middle" fill="#8eb5ff">Approved</text>
+  <rect x="223" y="514" width="514" height="82" rx="15" fill="#1e3147" stroke="#809bb8" stroke-width="1.6"/>
+  <text x="480" y="547" font-size="24" font-weight="700" text-anchor="middle" fill="#f1f5fc">Serial merge queue</text>
+  <text x="480" y="575" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Apply approved revisions in request order.</text>
+  <text x="480" y="637" font-size="25" font-weight="700" text-anchor="middle" fill="#f1f5fc">Reconcile changes to features.js</text>
+  <text x="480" y="669" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Verify scope and test the combined page in Chromium before each merge.</text>
+  <path d="M438 680 V691 Q438 703 424 703 H259 Q245 703 245 715 V716" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#57e0cb" transform="translate(245 726)"/>
+  <path d="M522 680 V691 Q522 703 536 703 H701 Q715 703 715 715 V716" stroke="#ffad79" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#ffad79" transform="translate(715 726)"/>
+  <rect x="46.5" y="731" width="397" height="58" rx="29" fill="#dae8fa" stroke="none" stroke-width="1.6"/>
+  <text x="245" y="768" font-size="21" font-weight="700" text-anchor="middle" fill="#10213a">Pass · Merge and save evidence</text>
+  <rect x="528" y="731" width="374" height="58" rx="29" fill="#392a26" stroke="#ffad79" stroke-width="1.6"/>
+  <text x="715" y="768" font-size="23" font-weight="700" text-anchor="middle" fill="#ffad79">Fail · Stop for review</text>
+</svg>

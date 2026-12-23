@@ -23,22 +23,7 @@ Open the printed file URL or `artifacts/after/index.html`. To serve the whole ru
 
 ## How it works
 
-```mermaid
-flowchart TD
-    I[Single request] --> S[Validate tickets and plan criteria]
-    S --> B[Search in worktree B]
-    S --> A[Theme in worktree A]
-    B --> R[Chromium checks and reviewer A]
-    A --> T[Chromium checks and reviewer B]
-    R -->|Rework once| B
-    T -->|Rework once| A
-    R -->|Approved revision| Q[Serial merge queue]
-    T -->|Approved revision| Q
-    Q --> C[Reconcile features.js on conflict]
-    C --> G[Scope check and combined browser tests]
-    G -->|Pass| M[Local merge and evidence]
-    G -->|Fail| X[Stop for review]
-```
+![Search and dark mode pass independent reviews before a serial merge queue checks the combined page.](docs/architecture.svg)
 
 1. Intake creates one ticket per requested feature. A coordinator seeds a six-paper library and tests the baseline.
 2. Each planner orders the required checks. Omitting a criterion aborts the run. A different harness builds from the plan in a fresh session.
